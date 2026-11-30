@@ -19,6 +19,59 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
+        body.dark-mode {
+            background-color: #101418;
+            color: #eaecf0;
+        }
+        body.dark-mode header,
+        body.dark-mode .sidebar,
+        body.dark-mode .infobox,
+        body.dark-mode .wiki-thumb,
+        body.dark-mode .wiki-quiz,
+        body.dark-mode .wiki-credits,
+        body.dark-mode .quiz-result,
+        body.dark-mode .history-modal,
+        body.dark-mode .search-status-bar {
+            background-color: #1b222c;
+            color: #eaecf0;
+            border-color: #3a4556;
+        }
+        body.dark-mode .logo-text,
+        body.dark-mode .sidebar-list a.active,
+        body.dark-mode .tab.active {
+            color: #ffffff;
+        }
+        body.dark-mode a,
+        body.dark-mode .tab {
+            color: #6b9eff;
+        }
+        body.dark-mode .search-input,
+        body.dark-mode .search-btn {
+            background-color: #101418;
+            color: #eaecf0;
+            border-color: #3a4556;
+        }
+        body.dark-mode .quiz-option:hover {
+            background-color: #263040;
+        }
+        body.dark-mode mark.wiki-hit {
+            background-color: #9e6a03;
+            color: #ffffff;
+        }
+        body.dark-mode mark.wiki-hit.current {
+            background-color: #e07a16;
+            color: #ffffff;
+        }
+
+        body.text-small p,
+        body.text-small .quiz-option {
+            font-size: 13.5px;
+        }
+        body.text-large p,
+        body.text-large .quiz-option {
+            font-size: 17px;
+        }
+
         a {
             color: #3366cc;
             text-decoration: none;
@@ -104,6 +157,48 @@
             white-space: nowrap;
         }
 
+        /* Surlignage et barre de navigation des résultats */
+        mark.wiki-hit {
+            background-color: #fef08a;
+            color: #202122;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        mark.wiki-hit.current {
+            background-color: #fb923c;
+            color: #000000;
+            outline: 2px solid #c2410c;
+        }
+        .search-status-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 8px 14px;
+            margin-bottom: 18px;
+            border-radius: 2px;
+            font-size: 13.5px;
+        }
+        .search-nav-btns {
+            display: flex;
+            gap: 6px;
+        }
+        .search-nav-btn {
+            background-color: #ffffff;
+            color: #202122;
+            border: 1px solid #a2a9b1;
+            padding: 3px 10px;
+            font-size: 12.5px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        .search-nav-btn:hover {
+            background-color: #eaecf0;
+        }
+
         /* Layout principal */
         .page-container {
             display: flex;
@@ -158,7 +253,7 @@
         
         /* Titres et ancres */
         h1, h2, h3 {
-            scroll-margin-top: 80px;
+            scroll-margin-top: 85px;
         }
         .title-row {
             display: flex;
@@ -175,11 +270,6 @@
             padding-bottom: 4px;
             flex-grow: 1;
         }
-        .lang-badge {
-            font-size: 13px;
-            color: #54595d;
-            white-space: nowrap;
-        }
         .page-actions {
             display: flex;
             justify-content: space-between;
@@ -189,6 +279,7 @@
         }
         .tabs-left, .tabs-right {
             display: flex;
+            align-items: center;
         }
         .tab {
             padding: 8px 12px;
@@ -200,6 +291,35 @@
             color: #202122;
             border-bottom: 2px solid #202122;
             font-weight: bold;
+        }
+        .non-clickable-label {
+            padding: 8px 10px;
+            color: #54595d;
+            user-select: none;
+        }
+
+        /* Fenêtre historique / info */
+        .history-modal {
+            display: none;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border-radius: 2px;
+            font-size: 14px;
+        }
+        .history-modal ul {
+            margin: 8px 0 12px 0;
+            padding-left: 20px;
+        }
+        .close-btn {
+            background: #3366cc;
+            color: #ffffff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 13px;
         }
 
         /* Infobox (à droite) */
@@ -216,6 +336,7 @@
         }
         .infobox-header {
             background-color: #f5deb3;
+            color: #202122;
             text-align: center;
             font-weight: bold;
             font-size: 16px;
@@ -327,11 +448,13 @@
         .quiz-option.correct {
             background-color: #d5fdf4;
             border: 1px solid #14866d;
+            color: #202122;
             font-weight: bold;
         }
         .quiz-option.wrong {
             background-color: #fee7e6;
             border: 1px solid #d33;
+            color: #202122;
         }
         .quiz-btn {
             background-color: #3366cc;
@@ -355,6 +478,19 @@
             font-size: 14.5px;
             display: none;
         }
+
+        /* Encart de signature / crédits à la fin */
+        .wiki-credits {
+            margin-top: 32px;
+            padding: 14px 18px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3366cc;
+            border-top: 1px solid #eaecf0;
+            border-right: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+            font-size: 14px;
+            color: #202122;
+        }
         
         /* Menu apparence droite */
         .right-sidebar {
@@ -363,6 +499,16 @@
             padding: 32px 16px;
             font-size: 13px;
             box-sizing: border-box;
+        }
+        .sidebar-heading-static {
+            font-weight: bold;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        .sidebar-group-title {
+            color: #54595d;
+            margin-bottom: 8px;
         }
 
         /* --- ADAPTATION MOBILE (écrans <= 768px) --- */
@@ -473,7 +619,7 @@
 <body>
 
     <header>
-        <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+        <div class="menu-icon" onclick="toggleSidebar()" title="Afficher ou masquer le sommaire">☰</div>
         <a href="#debut" class="logo-area">
             <div>
                 <div class="logo-text">Wikipédia</div>
@@ -485,10 +631,10 @@
             <a href="https://fr.wikipedia.org/w/index.php?title=Sp%C3%A9cial:Cr%C3%A9er_un_compte" target="_blank" rel="noopener noreferrer">Créer un compte</a>
             <a href="https://fr.wikipedia.org/w/index.php?title=Sp%C3%A9cial:Connexion" target="_blank" rel="noopener noreferrer">Se connecter</a>
         </div>
-        <div class="search-box">
-            <input type="text" class="search-input" placeholder="Rechercher sur Wikipédia">
-            <button class="search-btn">Rechercher</button>
-        </div>
+        <form class="search-box" onsubmit="searchArticle(event)">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher dans l'article">
+            <button type="submit" class="search-btn">Rechercher</button>
+        </form>
     </header>
 
     <div class="page-container">
@@ -510,22 +656,39 @@
             </ul>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content" id="article-body">
             
             <div class="title-row">
                 <h1 id="debut">Théo Casuso</h1>
-                <div class="lang-badge">文A 19 langues</div>
             </div>
 
             <div class="page-actions">
                 <div class="tabs-left">
-                    <div class="tab active">Article</div>
+                    <a href="#debut" class="tab active">Article</a>
                 </div>
                 <div class="tabs-right">
-                    <div class="tab">Lire</div>
-                    <div class="tab">Voir l'historique</div>
-                    <div class="tab">★</div>
+                    <a href="#debut" class="tab">Lire</a>
+                    <a href="#historique-box" class="tab" onclick="toggleHistory(event)">Voir l'historique</a>
+                    <span class="non-clickable-label">★</span>
                 </div>
+            </div>
+
+            <div class="search-status-bar" id="search-status-bar">
+                <span id="search-status-text"></span>
+                <div class="search-nav-btns">
+                    <button type="button" class="search-nav-btn" onclick="stepMatch(-1)">▲ Précédent</button>
+                    <button type="button" class="search-nav-btn" onclick="stepMatch(1)">▼ Suivant</button>
+                    <button type="button" class="search-nav-btn" onclick="clearSearch()">✕ Effacer</button>
+                </div>
+            </div>
+
+            <div class="history-modal" id="historique-box">
+                <strong>Historique des révisions de l'article</strong>
+                <ul>
+                    <li><strong>Version actuelle</strong> — Recherche interactive avec surlignage, quiz de 20 questions, anecdotes de l'eXpert Game et version mobile.</li>
+                    <li><strong>Révision G3 / GT4</strong> — Précisions sur l'Expertise, le WER 2, la Pologne et la campagne Mandelos Muertos.</li>
+                </ul>
+                <button type="button" class="close-btn" onclick="toggleHistory(event)">Fermer l'historique</button>
             </div>
 
             <!-- INFOBOX AVEC PHOTO DE BASE -->
@@ -535,9 +698,9 @@
                     <tbody>
                         <tr>
                             <td colspan="2" style="text-align:center; padding: 10px;">
-                                <img src="theo-casuso-photo-joan-moise-1688809172.jpg" alt="Théo Casuso" class="infobox-img">
+                                <img src="theo-casuso-photo-joan-moise-1688809172.jpg" alt="Théo Kazusow au moment de récupérer sa mention très bien dans son lycée à Fameck" class="infobox-img">
                                 <div style="font-size: 12px; color: #54595d; margin-top: 5px; line-height: 1.3;">
-                                    Théo Casuso à l'INSA Strasbourg.
+                                    Théo Kazusow au moment de récupérer sa mention très bien dans son lycée à Fameck.
                                 </div>
                             </td>
                         </tr>
@@ -582,8 +745,8 @@
                             <td>Faux maillots de foot (90 % du temps), pantalon de camouflage, veste d'Inoxtag, coiffe d'indien (WEB)</td>
                         </tr>
                         <tr>
-                            <th scope="row">Plat fétiche</th>
-                            <td>Burger au cordon bleu</td>
+                            <th scope="row">Plats fétiches</th>
+                            <td>Burger au cordon bleu, Tasty Crousty</td>
                         </tr>
                     </tbody>
                 </table>
@@ -670,7 +833,7 @@
 
             <h2 id="culture">Culture, habitudes et finance</h2>
             <p>
-                Très fier de ses racines, Théo revendique partout son amour pour <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, sa ville d'origine, qu'il adore et défend avec ferveur. Dans la vie de tous les jours sur le campus, il se distingue par ses expressions bien ancrées : il salue quasi systématiquement ses camarades d'un retentissant « <b>Ouais pelo</b> » en guise de bonjour, lance régulièrement ses cris de ralliement « <b>Votez rouge</b> » et « <b>Holà les mandelos</b> », et annonce avant chaque soirée un peu crédible « <b>Ce soir je bois pas</b> » qui se conclut invariablement en « sale PLS ». Côté garde-robe, il porte <b>90 % du temps de faux maillots de football</b>, complétés par son mythique <b>pantalon de camouflage</b>. Sur le plan gastronomique, sa spécialité culinaire favorite consiste à manger des <b>burgers au cordon bleu</b> minimalistes, composés strictement d'un <a href="https://fr.wikipedia.org/wiki/Cordon-bleu_(mets)" target="_blank" rel="noopener noreferrer">cordon bleu</a> et de deux pains à <a href="https://fr.wikipedia.org/wiki/Hamburger" target="_blank" rel="noopener noreferrer">burger</a>.
+                Très fier de ses racines, Théo revendique partout son amour pour <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, sa ville d'origine, qu'il adore et défend avec ferveur. Dans la vie de tous les jours sur le campus, il se distingue par ses expressions bien ancrées : il salue quasi systématiquement ses camarades d'un retentissant « <b>Ouais pelo</b> » en guise de bonjour, lance régulièrement ses cris de ralliement « <b>Votez rouge</b> » et « <b>Holà les mandelos</b> », et annonce avant chaque soirée un peu crédible « <b>Ce soir je bois pas</b> » qui se conclut invariablement en « salle PLS ». Côté garde-robe, il porte <b>90 % du temps de faux maillots de football</b>, complétés par son mythique <b>pantalon de camouflage</b>. Sur le plan gastronomique, ses plats fétiches incluent les <b>burgers au cordon bleu</b> minimalistes (composés strictement d'un <a href="https://fr.wikipedia.org/wiki/Cordon-bleu_(mets)" target="_blank" rel="noopener noreferrer">cordon bleu</a> et de deux pains à <a href="https://fr.wikipedia.org/wiki/Hamburger" target="_blank" rel="noopener noreferrer">burger</a>) ainsi que le <b>Tasty Crousty</b>.
             </p>
             <p>
                 Grand amateur de sport automobile et de culture internet, Théo voue une passion au <a href="https://fr.wikipedia.org/wiki/GP_Explorer" target="_blank" rel="noopener noreferrer">GP Explorer</a> — la célèbre course de Formule 4 réunissant des créateurs de contenu imaginée par <a href="https://fr.wikipedia.org/wiki/Squeezie" target="_blank" rel="noopener noreferrer">Squeezie</a> — et a suivi avec assiduité l'intégralité de l'édition 2025 (<i>GP Explorer : The Last Race</i>) organisée sur le <a href="https://fr.wikipedia.org/wiki/Circuit_Bugatti" target="_blank" rel="noopener noreferrer">circuit Bugatti</a> au <a href="https://fr.wikipedia.org/wiki/Le_Mans" target="_blank" rel="noopener noreferrer">Mans</a>. Cette ville du Mans évoque d'ailleurs une autre de ses grandes passions : la concurrence historique et bon enfant avec l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_sup%C3%A9rieure_des_ing%C3%A9nieurs_g%C3%A9om%C3%A8tres_et_topographes" target="_blank" rel="noopener noreferrer">ESGT</a> (École supérieure des ingénieurs géomètres et topographes), l'autre grande école d'ingénieurs géomètres de France basée au Mans.
@@ -738,7 +901,7 @@
                 </div>
 
                 <div class="quiz-question" data-answer="c">
-                    <p>8. Quelle phrase Théo prononce-t-il systématiquement avant une soirée avant de finir en sale PLS ?</p>
+                    <p>8. Quelle phrase Théo prononce-t-il systématiquement avant une soirée avant de finir en salle PLS ?</p>
                     <label class="quiz-option"><input type="radio" name="q8" value="a"> « Demain je reprends la salle »</label>
                     <label class="quiz-option"><input type="radio" name="q8" value="b"> « C'est mon dernier burger au cordon bleu »</label>
                     <label class="quiz-option"><input type="radio" name="q8" value="c"> « Ce soir je bois pas »</label>
@@ -832,27 +995,32 @@
                 <div class="quiz-result" id="quiz-result"></div>
             </div>
 
+            <div class="wiki-credits">
+                <strong>Réalisé, pensé et écrit par Clément SOCQUET</strong> — un travail mené avec une rigueur méthodique, un sens du détail redoutable et un humour parfaitement calibré pour transformer chaque anecdote de promo en archive d'anthologie. Il a collecté les faits, structuré le récit, peaufiné la mise en page, ajusté l'ergonomie mobile, vérifié la cohérence chronologique et conçu l'intégralité du quiz.
+            </div>
+
         </main>
 
         <aside class="right-sidebar">
-            <div style="font-weight:bold; border-bottom:1px solid #a2a9b1; padding-bottom:4px; margin-bottom:12px;">Apparence</div>
+            <div class="sidebar-heading-static">Apparence</div>
             <div style="margin-bottom:16px;">
-                <div style="color:#54595d; margin-bottom:8px;">Taille du texte</div>
-                <div><input type="radio" name="textsize"> Petite</div>
-                <div><input type="radio" name="textsize" checked> Standard</div>
-                <div><input type="radio" name="textsize"> Grande</div>
+                <div class="sidebar-group-title">Taille du texte</div>
+                <div><label><input type="radio" name="textsize" onchange="setTextSize('small')"> Petite</label></div>
+                <div><label><input type="radio" name="textsize" checked onchange="setTextSize('standard')"> Standard</label></div>
+                <div><label><input type="radio" name="textsize" onchange="setTextSize('large')"> Grande</label></div>
             </div>
             <div>
-                <div style="color:#54595d; margin-bottom:8px;">Couleur (bêta)</div>
-                <div><input type="radio" name="color"> Automatique</div>
-                <div><input type="radio" name="color" checked> Clair</div>
-                <div><input type="radio" name="color"> Sombre</div>
+                <div class="sidebar-group-title">Couleur</div>
+                <div><label><input type="radio" name="color" checked onchange="setColorMode('light')"> Clair</label></div>
+                <div><label><input type="radio" name="color" onchange="setColorMode('dark')"> Sombre</label></div>
             </div>
         </aside>
     </div>
 
     <script>
-        // Affichage/masquage du sommaire sur mobile au clic sur l'icône menu
+        let currentMatches = [];
+        let currentIndex = -1;
+
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             if (window.innerWidth <= 768) {
@@ -860,7 +1028,145 @@
             }
         }
 
-        // Mise à jour visuelle de l'élément actif dans le sommaire lors du clic
+        function toggleHistory(event) {
+            event.preventDefault();
+            const box = document.getElementById('historique-box');
+            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function setTextSize(size) {
+            document.body.classList.remove('text-small', 'text-large');
+            if (size === 'small') document.body.classList.add('text-small');
+            if (size === 'large') document.body.classList.add('text-large');
+        }
+
+        function setColorMode(mode) {
+            if (mode === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+
+        function clearHighlights() {
+            const marks = document.querySelectorAll('#article-body mark.wiki-hit');
+            marks.forEach(mark => {
+                const parent = mark.parentNode;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+            currentMatches = [];
+            currentIndex = -1;
+        }
+
+        function clearSearch() {
+            clearHighlights();
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-status-bar').style.display = 'none';
+        }
+
+        function highlightTextNodes(root, term) {
+            const lowerTerm = term.toLowerCase();
+            const walker = document.createTreeWalker(
+                root,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode: function(node) {
+                        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                        const parent = node.parentElement;
+                        if (!parent) return NodeFilter.FILTER_REJECT;
+                        if (parent.closest('.search-status-bar') || parent.closest('.history-modal')) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        if (node.nodeValue.toLowerCase().includes(lowerTerm)) {
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                }
+            );
+
+            const textNodes = [];
+            while (walker.nextNode()) {
+                textNodes.push(walker.currentNode);
+            }
+
+            textNodes.forEach(node => {
+                const text = node.nodeValue;
+                const lowerText = text.toLowerCase();
+                let startIndex = 0;
+                let matchIndex = lowerText.indexOf(lowerTerm, startIndex);
+
+                if (matchIndex === -1) return;
+
+                const frag = document.createDocumentFragment();
+                while (matchIndex !== -1) {
+                    if (matchIndex > startIndex) {
+                        frag.appendChild(document.createTextNode(text.slice(startIndex, matchIndex)));
+                    }
+                    const mark = document.createElement('mark');
+                    mark.className = 'wiki-hit';
+                    mark.textContent = text.slice(matchIndex, matchIndex + term.length);
+                    frag.appendChild(mark);
+                    currentMatches.push(mark);
+
+                    startIndex = matchIndex + term.length;
+                    matchIndex = lowerText.indexOf(lowerTerm, startIndex);
+                }
+
+                if (startIndex < text.length) {
+                    frag.appendChild(document.createTextNode(text.slice(startIndex)));
+                }
+
+                node.parentNode.replaceChild(frag, node);
+            });
+        }
+
+        function updateActiveMatch(scrollToIt = true) {
+            const statusText = document.getElementById('search-status-text');
+            const query = document.getElementById('search-input').value.trim();
+
+            currentMatches.forEach((m, idx) => {
+                m.classList.toggle('current', idx === currentIndex);
+            });
+
+            if (currentMatches.length === 0) {
+                statusText.textContent = `Aucun résultat pour « ${query} » dans l'article.`;
+                return;
+            }
+
+            statusText.textContent = `Résultat ${currentIndex + 1} sur ${currentMatches.length} pour « ${query} ».`;
+            if (scrollToIt && currentMatches[currentIndex]) {
+                currentMatches[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function stepMatch(delta) {
+            if (currentMatches.length === 0) return;
+            currentIndex = (currentIndex + delta + currentMatches.length) % currentMatches.length;
+            updateActiveMatch(true);
+        }
+
+        function searchArticle(event) {
+            event.preventDefault();
+            clearHighlights();
+
+            const query = document.getElementById('search-input').value.trim();
+            const statusBar = document.getElementById('search-status-bar');
+
+            if (!query) {
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            const container = document.getElementById('article-body');
+            highlightTextNodes(container, query);
+
+            statusBar.style.display = 'flex';
+            currentIndex = currentMatches.length > 0 ? 0 : -1;
+            updateActiveMatch(true);
+        }
+
         const links = document.querySelectorAll('.sidebar-list a');
         links.forEach(link => {
             link.addEventListener('click', function() {
@@ -869,7 +1175,6 @@
             });
         });
 
-        // Logique du quiz (20 questions)
         function checkQuiz() {
             const questions = document.querySelectorAll('.quiz-question');
             let score = 0;
@@ -902,7 +1207,7 @@
             } else if (score >= 15) {
                 verdict = score + '/20 — Solide ! Tu connais presque aussi bien Fameck et l\'ESGT que Théo.';
             } else if (score >= 10) {
-                verdict = score + '/20 — Pas mal, mais attention à ne pas finir en TN dans le lac au WER 2 après avoir dit « Ce soir je bois pas ».';
+                verdict = score + '/20 — Pas mal, mais attention à ne pas finir en salle PLS dans le lac au WER 2 après avoir dit « Ce soir je bois pas ».';
             } else {
                 verdict = score + '/20 — Tu es aussi actif sur ce quiz que Théo à INSA Shop !';
             }
