@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Théo Casuso — Wikipédia</title>
+    <style>
+        /* Défilement fluide pour le sommaire */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Styles de base imitant Wikipédia (Vector 2022) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #ffffff;
+            color: #202122;
+            line-height: 1.6;
+        }
+        a {
+            color: #3366cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* En-tête (Header) */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 8px 24px;
+            border-bottom: 1px solid #a2a9b1;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .menu-icon {
+            font-size: 20px;
+            margin-right: 16px;
+            cursor: pointer;
+            color: #54595d;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            margin-right: 32px;
+            text-decoration: none !important;
+        }
+        .logo-text {
+            font-family: 'Linux Libertine', 'Georgia', Times, serif;
+            font-size: 22px;
+            color: #000;
+            line-height: 1;
+        }
+        .logo-subtext {
+            font-family: sans-serif;
+            font-size: 11px;
+            color: #54595d;
+            margin-top: 2px;
+        }
+        .search-box {
+            display: flex;
+            flex-grow: 1;
+            max-width: 600px;
+            margin-right: 24px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px 0 0 2px;
+            font-size: 14px;
+            outline: none;
+        }
+        .search-btn {
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            border-left: none;
+            border-radius: 0 2px 2px 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .user-tools {
+            margin-left: auto;
+            font-size: 13px;
+        }
+        .user-tools a {
+            margin-left: 16px;
+            font-weight: bold;
+        }
+
+        /* Layout principal */
+        .page-container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Barre latérale (Sommaire) */
+        .sidebar {
+            width: 250px;
+            padding: 24px;
+            background-color: #f8f9fa;
+            height: calc(100vh - 60px);
+            position: sticky;
+            top: 60px;
+            box-sizing: border-box;
+            border-right: 1px solid #eaecf0;
+        }
+        .sidebar-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .sidebar-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 14px;
+        }
+        .sidebar-list li {
+            margin-bottom: 8px;
+        }
+        .sidebar-list a.active {
+            color: #202122;
+            font-weight: bold;
+        }
+        .sidebar-sublist {
+            list-style: none;
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+        
+        /* Contenu principal */
+        .main-content {
+            flex-grow: 1;
+            max-width: 960px;
+            padding: 32px 48px;
+        }
+        
+        /* Titres et ancres */
+        h1, h2, h3 {
+            scroll-margin-top: 80px;
+        }
+        h1 {
+            font-family: 'Linux Libertine', 'Georgia', Times, serif;
+            font-size: 32px;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            margin: 0 0 8px 0;
+            padding-bottom: 4px;
+        }
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #a2a9b1;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        .tabs-left, .tabs-right {
+            display: flex;
+        }
+        .tab {
+            padding: 8px 12px;
+            color: #3366cc;
+            cursor: pointer;
+        }
+        .tab.active {
+            color: #202122;
+            border-bottom: 2px solid #202122;
+            font-weight: bold;
+        }
+
+        /* Infobox (à droite) */
+        .infobox {
+            float: right;
+            clear: right;
+            width: 280px;
+            margin: 0 0 16px 24px;
+            background: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            font-size: 13.5px;
+            padding: 4px;
+        }
+        .infobox-header {
+            background-color: #f5deb3;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .infobox th {
+            text-align: left;
+            padding: 6px;
+            vertical-align: top;
+            width: 40%;
+        }
+        .infobox td {
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        /* Vignette photo style Wikipédia (Thumbnail dans l'article) */
+        .wiki-thumb {
+            float: right;
+            clear: right;
+            width: 260px;
+            margin: 4px 0 16px 24px;
+            background-color: #f8f9fa;
+            border: 1px solid #c8ccd1;
+            padding: 5px;
+            font-size: 12.5px;
+            color: #202122;
+        }
+        .wiki-thumb img {
+            width: 100%;
+            display: block;
+            border: 1px solid #c8ccd1;
+        }
+        .wiki-thumb-caption {
+            padding-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* Typographie des paragraphes et sections */
+        p {
+            margin: 0 0 14px 0;
+            font-size: 15px;
+        }
+        h2 {
+            font-family: 'Linux Libertine', 'Georgia', Times, serif;
+            font-size: 24px;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            margin: 24px 0 12px 0;
+            padding-bottom: 4px;
+        }
+        h3 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Quiz style Wikipédia */
+        .wiki-quiz {
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 20px 24px;
+            margin-top: 16px;
+            border-radius: 2px;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eaecf0;
+        }
+        .quiz-question:last-of-type {
+            border-bottom: none;
+        }
+        .quiz-question p {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 5px 0;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 2px;
+        }
+        .quiz-option:hover {
+            background-color: #eaecf0;
+        }
+        .quiz-option.correct {
+            background-color: #d5fdf4;
+            border: 1px solid #14866d;
+            font-weight: bold;
+        }
+        .quiz-option.wrong {
+            background-color: #fee7e6;
+            border: 1px solid #d33;
+        }
+        .quiz-btn {
+            background-color: #3366cc;
+            color: #ffffff;
+            border: 1px solid #3366cc;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        .quiz-btn:hover {
+            background-color: #2a4b8d;
+        }
+        .quiz-result {
+            margin-top: 14px;
+            padding: 12px;
+            background-color: #ffffff;
+            border: 1px solid #a2a9b1;
+            font-size: 14.5px;
+            display: none;
+        }
+        
+        /* Menu apparence droite */
+        .right-sidebar {
+            width: 200px;
+            padding: 32px 16px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="menu-icon">☰</div>
+        <a href="#debut" class="logo-area">
+            <div>
+                <div class="logo-text">Wikipédia</div>
+                <div class="logo-subtext">L'encyclopédie libre</div>
+            </div>
+        </a>
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Rechercher sur Wikipédia">
+            <button class="search-btn">Rechercher</button>
+        </div>
+        <div class="user-tools">
+            <a href="https://donate.wikimedia.org/" target="_blank" rel="noopener noreferrer">Faire un don</a>
+            <a href="https://fr.wikipedia.org/w/index.php?title=Sp%C3%A9cial:Cr%C3%A9er_un_compte" target="_blank" rel="noopener noreferrer">Créer un compte</a>
+            <a href="https://fr.wikipedia.org/w/index.php?title=Sp%C3%A9cial:Connexion" target="_blank" rel="noopener noreferrer">Se connecter</a>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-title">Sommaire</div>
+            <ul class="sidebar-list">
+                <li><a href="#debut" class="active">Début</a></li>
+                <li><a href="#parcours">Parcours à l'INSA Strasbourg</a>
+                    <ul class="sidebar-sublist">
+                        <li><a href="#annee-1">1ère année (STH)</a></li>
+                        <li><a href="#annee-2">2ème année (G2)</a></li>
+                        <li><a href="#annee-3">3ème année (G3)</a></li>
+                        <li><a href="#annee-4">4ème année (GT4)</a></li>
+                        <li><a href="#annee-5">5ème année (Projets)</a></li>
+                    </ul>
+                </li>
+                <li><a href="#culture">Culture, habitudes et finance</a></li>
+                <li><a href="#quiz">Quiz sur Théo Casuso</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            
+            <div style="display:flex; justify-content: space-between; align-items: baseline;">
+                <h1 id="debut">Théo Casuso</h1>
+                <div style="font-size:13px; color:#54595d;">文A 19 langues</div>
+            </div>
+
+            <div class="page-actions">
+                <div class="tabs-left">
+                    <div class="tab active">Article</div>
+                </div>
+                <div class="tabs-right">
+                    <div class="tab">Lire</div>
+                    <div class="tab">Voir l'historique</div>
+                    <div class="tab">★</div>
+                </div>
+            </div>
+
+            <!-- INFOBOX AVEC PHOTO DE BASE -->
+            <div class="infobox">
+                <div class="infobox-header">Théo Casuso</div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" style="text-align:center; padding: 10px;">
+                                <img src="theo-casuso-photo-joan-moise-1688809172.jpg" alt="Théo Casuso" style="width:100%; max-width:250px; border:1px solid #c8ccd1;">
+                                <div style="font-size: 12px; color: #54595d; margin-top: 5px; line-height: 1.3;">
+                                    Théo Casuso à l'INSA Strasbourg.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Surnoms</th>
+                            <td>Pissos Vitros, Listeu Prime</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Origine</th>
+                            <td><a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Établissement</th>
+                            <td><a href="https://fr.wikipedia.org/wiki/Institut_national_des_sciences_appliqu%C3%A9es_de_Strasbourg" target="_blank" rel="noopener noreferrer">INSA Strasbourg</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Spécialité</th>
+                            <td><a href="https://fr.wikipedia.org/wiki/Topographie" target="_blank" rel="noopener noreferrer">Topographie</a> (G / GT)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Famille d'intégration</th>
+                            <td>L'Expertise</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Associations</th>
+                            <td>INSA Shop (anciennement)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Liste étudiante</th>
+                            <td><i style="color: red; font-weight: bold;">Mandelos Muertos</i> (Les Rouges, 2026)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Rôles</th>
+                            <td>Membre du pôle culture (2026, sans responsabilité)<br>Pourrisseur mec (PM, 2027)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Expressions fétiches</th>
+                            <td>« Ouais pelo »<br>« Votez rouge »<br>« Holà les mandelos »<br>« Ce soir je bois pas »</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tenues mythiques</th>
+                            <td>Faux maillots de foot (90 % du temps), pantalon de camouflage, veste d'Inoxtag, coiffe d'indien (WEB)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Plat fétiche</th>
+                            <td>Burger au cordon bleu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                <b>Théo Casuso</b>, plus connu sous le pseudonyme de <b>Pissos Vitros</b>, est une personnalité étudiante française originaire de <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, ville à laquelle il voue un attachement indéfectible. Étudiant en spécialité <a href="https://fr.wikipedia.org/wiki/Topographie" target="_blank" rel="noopener noreferrer">topographie</a> au sein de l'<a href="https://fr.wikipedia.org/wiki/Institut_national_des_sciences_appliqu%C3%A9es_de_Strasbourg" target="_blank" rel="noopener noreferrer">INSA Strasbourg</a>, il est célèbre dans tout l'établissement pour son implication remarquée dans la vie associative et son parcours haut en couleur.
+            </p>
+
+            <h2 id="parcours">Parcours à l'INSA Strasbourg</h2>
+            
+            <h3 id="annee-1">1ère année (STH)</h3>
+            <p>
+                Dès son arrivée à l'INSA en première année (STH), Théo Casuso se fait remarquer par son engouement débordant pour le folklore étudiant. Vouant une admiration sans borne aux membres des listes BDE, il hérite très rapidement du surnom évocateur de « <b>listeu prime</b> ».
+            </p>
+
+            <h3 id="annee-2">2ème année (G2)</h3>
+            <p>
+                En deuxième année, intégrant la spécialité <a href="https://fr.wikipedia.org/wiki/Topographie" target="_blank" rel="noopener noreferrer">topographie</a> (promotion <b>G2</b>), il désire s'investir davantage dans la vie de l'école et rejoint l'association <b>INSA Shop</b> en tant que membre du pôle communication (« pôle comm »). Cette année est également marquée par un incident vestimentaire resté célèbre dans sa promo : venu un jour en cours avec un <b>t-shirt skateboard</b>, il subit un tel acharnement moqueur de la part de l'ensemble de ses camarades qu'il ne l'a plus jamais remis par la suite.
+            </p>
+
+            <h3 id="annee-3">3ème année (G3)</h3>
+            <p>
+                Au début de sa troisième année (<b>G3</b>), il décide de quitter INSA Shop, avouant avec autodérision qu'il « ne faisait rien » au sein de l'association.
+            </p>
+            <p>
+                C'est véritablement cette année-là que se déroule son intégration au sein de sa famille baptisée « <b>l'Expertise</b> ». Ayant pour parrain Arno Chazaly, il vient tout juste de découvrir sa famille d'intégration lorsqu'il rate la toute première soirée officielle, baptisée « Com Chato ». La raison ? Il s'est fait totalement coucher lors du <i>before</i> par les anciens de l'école, aux côtés d'Antton Andrieu et de Thomas Lalubin, qui ont eux aussi fini couchés au même moment et n'ont pas pu participer à la soirée.
+            </p>
+
+            <!-- VIGNETTE WIKIPÉDIA AVEC PHOTO DE LA LISTE -->
+            <div class="wiki-thumb">
+                <img src="IMG_2798.jpg" alt="Théo Casuso - Liste Mandelos Muertos">
+                <div class="wiki-thumb-caption">
+                    Théo Casuso aux couleurs des <i style="color: red; font-weight: bold;">Mandelos Muertos</i> lors de la campagne BDE 2026.
+                </div>
+            </div>
+
+            <p>
+                Cette année de G3 est surtout marquée par la campagne BDE de 2026. Théo s'engage pleinement comme listeu au sein de la liste « <i style="color: red; font-weight: bold;">Mandelos Muertos</i> » (l'équipe des <b>Rouges</b>), où il intègre simplement le <b>pôle culture</b> (sans en être le responsable), scandant à tue-tête ses slogans fétiches « <b>Votez rouge</b> » et « <b>Holà les mandelos</b> ». C'est lors de son tout premier <b>WER (Week-End Rouge)</b>, le week-end officiel de sa liste, qu'il gagne son célèbre surnom de <b>Pissos Vitros</b> après avoir failli uriner directement sur une vitre.
+            </p>
+            <p>
+                Lors du <b>WER 2</b>, le second week-end de sa liste, la situation dérape complètement : Théo subit un black-out total — un « <b>TN</b> » (Trou Noir) dans le langage des insassiens —, oubliant l'intégralité du week-end. D'après les témoins, il a fini entièrement à poil dans le lac et a failli mourir à plusieurs reprises. Plus problématique encore, il oublie durant ce week-end d'envoyer sa candidature pour intégrer le <b>SO</b> (Service d'Organisation, l'équipe chargée de gérer l'intégration et de s'occuper des nouveaux). Un véritable coup dur, car il adore l'intégration et aurait beaucoup aimé y participer. À l'issue de la campagne, sa liste n'est pas élue : la plupart de ses amis se montrent particulièrement déçus de cette défaite, regrettant de ne jamais pouvoir le voir vendre des paniers de légumes le jeudi midi.
+            </p>
+            <p>
+                Sur un plan plus académique, mais tout aussi décalé, c'est également en G3 qu'il participe à l'<b>eXpert Game</b> à <a href="https://fr.wikipedia.org/wiki/Paris" target="_blank" rel="noopener noreferrer">Paris</a> — un prestigieux concours national (« business game ») organisé par l'<a href="https://fr.wikipedia.org/wiki/Ordre_des_g%C3%A9om%C3%A8tres-experts" target="_blank" rel="noopener noreferrer">Ordre des géomètres-experts</a>. Pris dans le feu de l'action de cet événement pourtant très sérieux, il ne peut se retenir de faire un « <b>bazoom</b> » — une pratique festive consistant à faire passer de la boisson dans les fesses avant de la boire. Il réalise cet exploit <b>au café</b> : il aurait bien aimé le faire à la bière comme le veut la tradition, mais les anciens ayant abusé sur la bière deux ans auparavant, sa promotion en était privée.
+            </p>
+
+            <!-- VIGNETTE WIKIPÉDIA : LE CHIEN À L'EXPERT GAME -->
+            <div class="wiki-thumb">
+                <img src="Snapchat-154294434.jpg" alt="Théo Casuso imitant un chien lors de l'eXpert Game 2026">
+                <div class="wiki-thumb-caption">
+                    Théo Casuso à quatre pattes imitant un chien lors d'une mise en scène officielle à l'<i>eXpert Game</i> 2026 devant les géomètres-experts et les trois écoles.
+                </div>
+            </div>
+
+            <p>
+                Toujours lors de cet eXpert Game, il signe une performance devenue véritablement mythique : au cours d'une mise en scène officielle, il n'hésite pas à <b>faire le chien et à aboyer</b> à quatre pattes devant un parterre composé de nombreux géomètres-experts, de professeurs ainsi que des étudiants des trois grandes écoles réunies (l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_sp%C3%A9ciale_des_travaux_publics,_du_b%C3%A2timent_et_de_l%27industrie" target="_blank" rel="noopener noreferrer">ESTP</a>, l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_sup%C3%A9rieure_des_ing%C3%A9nieurs_g%C3%A9om%C3%A8tres_et_topographes" target="_blank" rel="noopener noreferrer">ESGT</a> et l'INSA), un moment d'anthologie resté gravé dans toutes les mémoires. Comme si cela ne suffisait pas, durant le trajet du retour en <a href="https://fr.wikipedia.org/wiki/Train" target="_blank" rel="noopener noreferrer">train</a>, il s'empare du micro de bord pour féliciter solennellement l'ensemble des G3 devant tous les passagers.
+            </p>
+
+            <h3 id="annee-4">4ème année (GT4)</h3>
+            <p>
+                Le passage en quatrième année s'accompagne d'une réforme administrative qui horripile Théo : l'intitulé de sa promotion passe de « G » à « <b>GT</b> » (devenant ainsi la <b>GT4</b>). Farouchement attaché à l'appellation historique, il déteste ce changement et lutte activement contre l'usage du terme « GT » au quotidien.
+            </p>
+            <p>
+                La quatrième année débute fort lors du <b>WEB</b> (Week-End en Bus, qui fait office de week-end d'intégration pour la nouvelle promotion) : arborant fièrement une <b>coiffe d'indien</b>, il s'illustre en réalisant un mémorable « <b>busalo grill</b> », événement pour lequel il a d'ailleurs personnellement dessiné et conçu le logo officiel. Privé de place au SO suite à son oubli lors du WER 2, il se rattrape à sa manière en se mettant d'énormes mines à toutes les soirées d'intégration.
+            </p>
+            <p>
+                Devenu ancien à son tour au sein de l'Expertise, c'est à lui de choisir son filleul. Avec des critères de sélection très précis (il veut absolument recruter un autre « listeu » et quelqu'un qui « boit comme un trou »), son choix se porte tout naturellement sur Tamati Pihema pour perpétuer l'héritage familial.
+            </p>
+            <p>
+                En <b>septembre 2026</b>, animé par de bonnes résolutions sportives, Théo tente de se lancer sérieusement dans la musculation en s'inscrivant à la salle de sport. L'expérience tourne cependant court : trop occupé à enchaîner les soirées étudiantes — où il répète invariablement « <b>Ce soir je bois pas</b> » avant de finir systématiquement en « sale PLS » —, il abandonne rapidement les haltères. Par ailleurs, tout au long de son cursus en topographie, il n'a cessé de parler de concevoir un <b>t-shirt dédié à la spécialité topo</b>, un projet maintes fois promis mais qu'il n'a finalement jamais réalisé.
+            </p>
+            <p>
+                En <b>février 2027</b>, pour la nouvelle campagne BDE, il encadre la nouvelle génération en tant que « <b>pourrisseur mec</b> » (souvent abrégé <b>PM</b>), un rôle traditionnel axé sur l'animation et la déstabilisation humoristique des adversaires. Il est de notoriété publique que les PM boivent énormément d'alcool, un rythme festif qui correspond parfaitement à Théo.
+            </p>
+            <p>
+                Sur le plan de la mobilité internationale, bien qu'il figure dans le <b>top 10 de sa classe</b> (sur 26 étudiants), la sélection des vœux <a href="https://fr.wikipedia.org/wiki/Programme_Erasmus" target="_blank" rel="noopener noreferrer">Erasmus</a> lui joue un mauvais tour : il n'obtient que son <b>4ème vœu</b>, l'envoyant en <a href="https://fr.wikipedia.org/wiki/Pologne" target="_blank" rel="noopener noreferrer">Pologne</a>. Il assume toutefois pleinement cette destination pour deux raisons très précises : suivre les traces d'Amélia Boussert, et profiter du fait que la pinte de bière y est à un prix défiant toute concurrence.
+            </p>
+
+            <h3 id="annee-5">5ème année (Projets)</h3>
+            <p>
+                En se projetant sur sa cinquième et dernière année à l'INSA, Théo Casuso affiche des ambitions dépassant le cadre étudiant : il projette en effet de se marier avec Raphaelle Jaussaud Prestini.
+            </p>
+
+            <h2 id="culture">Culture, habitudes et finance</h2>
+            <p>
+                Très fier de ses racines, Théo revendique partout son amour pour <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, sa ville d'origine, qu'il adore et défend avec ferveur. Dans la vie de tous les jours sur le campus, il se distingue par ses expressions bien ancrées : il salue quasi systématiquement ses camarades d'un retentissant « <b>Ouais pelo</b> » en guise de bonjour, lance régulièrement ses cris de ralliement « <b>Votez rouge</b> » et « <b>Holà les mandelos</b> », et annonce avant chaque soirée un peu crédible « <b>Ce soir je bois pas</b> » qui se conclut invariablement en « sale PLS ». Côté garde-robe, il porte <b>90 % du temps de faux maillots de football</b>, complétés par son mythique <b>pantalon de camouflage</b>. Sur le plan gastronomique, sa spécialité culinaire favorite consiste à manger des <b>burgers au cordon bleu</b> minimalistes, composés strictement d'un <a href="https://fr.wikipedia.org/wiki/Cordon-bleu_(mets)" target="_blank" rel="noopener noreferrer">cordon bleu</a> et de deux pains à <a href="https://fr.wikipedia.org/wiki/Hamburger" target="_blank" rel="noopener noreferrer">burger</a>.
+            </p>
+            <p>
+                Grand amateur de sport automobile et de culture internet, Théo voue une passion au <a href="https://fr.wikipedia.org/wiki/GP_Explorer" target="_blank" rel="noopener noreferrer">GP Explorer</a> — la célèbre course de Formule 4 réunissant des créateurs de contenu imaginée par <a href="https://fr.wikipedia.org/wiki/Squeezie" target="_blank" rel="noopener noreferrer">Squeezie</a> — et a suivi avec assiduité l'intégralité de l'édition 2025 (<i>GP Explorer : The Last Race</i>) organisée sur le <a href="https://fr.wikipedia.org/wiki/Circuit_Bugatti" target="_blank" rel="noopener noreferrer">circuit Bugatti</a> au <a href="https://fr.wikipedia.org/wiki/Le_Mans" target="_blank" rel="noopener noreferrer">Mans</a>. Cette ville du Mans évoque d'ailleurs une autre de ses grandes passions : la concurrence historique et bon enfant avec l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_sup%C3%A9rieure_des_ing%C3%A9nieurs_g%C3%A9om%C3%A8tres_et_topographes" target="_blank" rel="noopener noreferrer">ESGT</a> (École supérieure des ingénieurs géomètres et topographes), l'autre grande école d'ingénieurs géomètres de France basée au Mans.
+            </p>
+            <p>
+                Théo nourrit également une grande admiration pour le créateur de contenu <a href="https://fr.wikipedia.org/wiki/Inoxtag" target="_blank" rel="noopener noreferrer">Inoxtag</a>. Il arbore d'ailleurs exactement la <b>même coupe de cheveux qu'Inoxtag</b> — une coiffure que ses proches s'amusent aussi à comparer à un véritable « <b>poulailler</b> », faisant un clin d'œil phonétique à son amour pour la célèbre colocation étudiante de l'INSA connue sous le nom de « <b>poulouyer</b> ». Séduit par la philosophie du vidéaste autour du concept japonais de <a href="https://fr.wikipedia.org/wiki/Kaizen" target="_blank" rel="noopener noreferrer">Kaizen</a> (l'amélioration continue), Théo se met religieusement en « <b>mode kaizen</b> » tous les trois mois. Il avait même acheté la tout aussi mythique <b>veste officielle d'Inoxtag</b>, mais après s'être fait violemment vanner à ce sujet par ses camarades, il cherche depuis à la revendre sans jamais y parvenir. Toujours sur les réseaux sociaux, il est également apparu sur <a href="https://fr.wikipedia.org/wiki/TikTok" target="_blank" rel="noopener noreferrer">TikTok</a> dans une vidéo du créateur <b>LumenMods</b> afin de tenter de gagner une montre.
+            </p>
+            <p>
+                Côté technologie et gestion de données, Théo s'est illustré par deux faits d'armes remarquables : d'une part, il a déjà conçu un tableau <a href="https://fr.wikipedia.org/wiki/Microsoft_Excel" target="_blank" rel="noopener noreferrer">Excel</a> recensant le <i>body count</i> de chaque garçon de sa classe afin d'établir un classement officiel du nombre de partenaires sexuels ; d'autre part, il a acheté un <a href="https://fr.wikipedia.org/wiki/IPhone" target="_blank" rel="noopener noreferrer">iPhone</a> 18 Pro seulement quelques mois après avoir fait remplacer la batterie de son iPhone 14 qui fonctionnait pourtant parfaitement, justifiant cet achat compulsif par l'adage : <i>« il faut toujours un téléphone de secours »</i>.
+            </p>
+            <p>
+                Enfin, après avoir délaissé la salle de sport en septembre 2026 faute de temps entre deux soirées, il s'est découvert une nouvelle obsession : il est désormais <b>à fond dans la bourse</b>, multipliant les placements et analyses de marché dans l'objectif de gagner des sous. Côté anecdotes cosmétiques, il a déjà acheté du <a href="https://fr.wikipedia.org/wiki/Fond_de_teint" target="_blank" rel="noopener noreferrer">fond de teint</a> pour tenter de cacher ses suçons, mais la teinte ne correspondait pas du tout à la couleur de sa peau. Également amateur du « pit », grand consommateur de puffs et soupçonné d'avoir vendu du <a href="https://fr.wikipedia.org/wiki/Poppers" target="_blank" rel="noopener noreferrer">Poppers</a> durant sa jeunesse, il fait aussi l'objet d'une rumeur humoristique tenace sur le campus affirmant qu'il aimait tout particulièrement « sucer l'intégralité des rouges » en référence à sa liste de 2026.
+            </p>
+
+            <h2 id="quiz">Quiz sur Théo Casuso</h2>
+            <p>Testez vos connaissances sur la légende de l'INSA Strasbourg et de Fameck (20 questions) :</p>
+            <div class="wiki-quiz" id="quiz-container">
+                <div class="quiz-question" data-answer="b">
+                    <p>1. D'où vient son célèbre surnom « Pissos Vitros » ?</p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="a"> Il a nettoyé les vitres de l'INSA Shop en G2</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="b"> Il a failli uriner sur une vitre lors de son premier WER (Week-End Rouge)</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="c"> Il a cassé une vitre en faisant un bazoom à Paris</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>2. Pourquoi ses amis sont-ils si déçus que les Mandelos Muertos n'aient pas été élus en 2026 ?</p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="a"> Parce qu'il n'a pas pu devenir responsable du pôle culture</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="b"> Parce qu'il n'arrive pas à revendre sa veste Inoxtag</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="c"> Parce qu'on ne le verra jamais vendre des paniers de légumes le jeudi midi</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>3. Avec quelle boisson Théo a-t-il fait son bazoom lors de l'eXpert Game à Paris ?</p>
+                    <label class="quiz-option"><input type="radio" name="q3" value="a"> Du café (car sa promotion était privée de bière suite aux abus des anciens)</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="b"> De la bière, conformément aux traditions</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="c"> Du Poppers</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>4. Quel accessoire portait Théo lors du WEB de 4ème année où il a conçu le logo du busalo grill ?</p>
+                    <label class="quiz-option"><input type="radio" name="q4" value="a"> Son t-shirt skateboard de G2</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="b"> Une coiffe d'indien</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="c"> Une montre gagnée chez LumenMods</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>5. Quelles sont les deux vraies raisons de son départ en Erasmus en Pologne (son 4ème vœu malgré son top 10 de classe) ?</p>
+                    <label class="quiz-option"><input type="radio" name="q5" value="a"> L'excellence des cours de topographie et le climat</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="b"> Ouvrir une filiale d'INSA Shop et investir en bourse</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="c"> Suivre les traces d'Amélia Boussert et profiter des pintes pas chères</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>6. Pourquoi Théo n'a-t-il pas pu assister à sa toute première soirée d'intégration (« Com Chato ») en G3 ?</p>
+                    <label class="quiz-option"><input type="radio" name="q6" value="a"> Il s'est fait coucher au before par les anciens avec Antton Andrieu et Thomas Lalubin</label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="b"> Il préparait le t-shirt officiel de la spécialité topographie</label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="c"> Il était retenu à Fameck pour une réunion familiale</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>7. Quel drame administratif a frappé Théo lors du légendaire WER 2 (en plus de son TN à poil dans le lac) ?</p>
+                    <label class="quiz-option"><input type="radio" name="q7" value="a"> Il a oublié de renouveler son abonnement à la salle de sport</label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="b"> Il a oublié d'envoyer sa candidature pour intégrer le SO (Service d'Organisation)</label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="c"> Il a perdu son pantalon de camouflage dans le bus</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>8. Quelle phrase Théo prononce-t-il systématiquement avant une soirée avant de finir en sale PLS ?</p>
+                    <label class="quiz-option"><input type="radio" name="q8" value="a"> « Demain je reprends la salle »</label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="b"> « C'est mon dernier burger au cordon bleu »</label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="c"> « Ce soir je bois pas »</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>9. Quelle justification Théo a-t-il donnée pour acheter un iPhone 18 Pro juste après avoir changé la batterie de son iPhone 14 ?</p>
+                    <label class="quiz-option"><input type="radio" name="q9" value="a"> « Il faut toujours un téléphone de secours »</label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="b"> Pour mieux suivre ses placements en bourse et le GP Explorer</label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="c"> Pour mettre à jour plus vite son tableau Excel des body counts</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>10. Quel problème Théo a-t-il rencontré lorsqu'il a acheté du fond de teint pour cacher ses suçons ?</p>
+                    <label class="quiz-option"><input type="radio" name="q10" value="a"> Il l'a renversé sur son pantalon de camouflage</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="b"> Le fond de teint n'était pas de la couleur de sa peau</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="c"> Il l'a confondu avec du Poppers</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>11. Qu'est-il arrivé au t-shirt skateboard avec lequel Théo est venu en cours en 2ème année (G2) ?</p>
+                    <label class="quiz-option"><input type="radio" name="q11" value="a"> Il l'a vendu dans la boutique d'INSA Shop</label>
+                    <label class="quiz-option"><input type="radio" name="q11" value="b"> Il l'a échangé contre une veste Inoxtag</label>
+                    <label class="quiz-option"><input type="radio" name="q11" value="c"> Il ne l'a plus jamais remis suite à l'acharnement moqueur de toute sa promo</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>12. Pour quelle raison honnête Théo a-t-il quitté l'association INSA Shop au début de sa G3 ?</p>
+                    <label class="quiz-option"><input type="radio" name="q12" value="a"> Il a avoué avec autodérision qu'il « ne faisait rien »</label>
+                    <label class="quiz-option"><input type="radio" name="q12" value="b"> Ils refusaient de vendre ses burgers au cordon bleu</label>
+                    <label class="quiz-option"><input type="radio" name="q12" value="c"> Il devait s'occuper à plein temps de son portefeuille boursier</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>13. De quoi se compose exclusivement le plat fétiche de Théo, le burger au cordon bleu ?</p>
+                    <label class="quiz-option"><input type="radio" name="q13" value="a"> Un cordon bleu, du cheddar, de la salade et de la sauce algérienne</label>
+                    <label class="quiz-option"><input type="radio" name="q13" value="b"> Un cordon bleu et deux pains à burger, rien de plus</label>
+                    <label class="quiz-option"><input type="radio" name="q13" value="c"> Deux cordons bleus utilisés en guise de pain</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>14. Que porte Théo 90 % du temps sur le campus de l'INSA Strasbourg ?</p>
+                    <label class="quiz-option"><input type="radio" name="q14" value="a"> De faux maillots de football</label>
+                    <label class="quiz-option"><input type="radio" name="q14" value="b"> Le t-shirt officiel de la spécialité topographie qu'il a dessiné</label>
+                    <label class="quiz-option"><input type="radio" name="q14" value="c"> Un costume-cravate de trader pour suivre la bourse</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>15. Contre quelle réforme administrative Théo lutte-t-il activement depuis son passage en 4ème année ?</p>
+                    <label class="quiz-option"><input type="radio" name="q15" value="a"> La suppression des paniers de légumes du jeudi midi</label>
+                    <label class="quiz-option"><input type="radio" name="q15" value="b"> L'interdiction des puffs dans les locaux de l'INSA</label>
+                    <label class="quiz-option"><input type="radio" name="q15" value="c"> Le changement de nom de sa promo de « G » en « GT » (GT4)</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>16. Quel fichier Microsoft Excel très particulier Théo a-t-il déjà conçu pour sa classe ?</p>
+                    <label class="quiz-option"><input type="radio" name="q16" value="a"> Un simulateur de rentabilité des pintes en Pologne</label>
+                    <label class="quiz-option"><input type="radio" name="q16" value="b"> Un classement recensant le body count de chaque garçon de la classe</label>
+                    <label class="quiz-option"><input type="radio" name="q16" value="c"> Un planning précis de ses futures soirées de campagne</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>17. Pourquoi Théo est-il apparu dans une vidéo TikTok du créateur LumenMods ?</p>
+                    <label class="quiz-option"><input type="radio" name="q17" value="a"> Pour tenter de gagner une montre</label>
+                    <label class="quiz-option"><input type="radio" name="q17" value="b"> Pour essayer de revendre sa veste Inoxtag en direct</label>
+                    <label class="quiz-option"><input type="radio" name="q17" value="c"> Pour défier l'ESGT dans un concours de bazoom</label>
+                </div>
+
+                <div class="quiz-question" data-answer="c">
+                    <p>18. Quelle performance mythique Théo a-t-il réalisée à quatre pattes lors d'une mise en scène officielle à l'eXpert Game ?</p>
+                    <label class="quiz-option"><input type="radio" name="q18" value="a"> Il a imité le bruit d'une station totale Leica</label>
+                    <label class="quiz-option"><input type="radio" name="q18" value="b"> Il a fait des pompes en mode kaizen devant le jury</label>
+                    <label class="quiz-option"><input type="radio" name="q18" value="c"> Il a fait le chien et aboyé devant les géomètres-experts, les profs et les 3 écoles (ESTP, ESGT, INSA)</label>
+                </div>
+
+                <div class="quiz-question" data-answer="b">
+                    <p>19. Quel était exactement le rôle de Théo au sein des Mandelos Muertos durant la campagne 2026 ?</p>
+                    <label class="quiz-option"><input type="radio" name="q19" value="a"> Responsable du pôle culture et trésorier</label>
+                    <label class="quiz-option"><input type="radio" name="q19" value="b"> Simple membre du pôle culture (sans en être responsable)</label>
+                    <label class="quiz-option"><input type="radio" name="q19" value="c"> Pourrisseur mec (PM)</label>
+                </div>
+
+                <div class="quiz-question" data-answer="a">
+                    <p>20. Quel coup d'éclat Théo a-t-il réalisé durant le trajet retour en train après l'eXpert Game ?</p>
+                    <label class="quiz-option"><input type="radio" name="q20" value="a"> Il a parlé au micro de bord pour féliciter tous les G3 devant tous les passagers du train</label>
+                    <label class="quiz-option"><input type="radio" name="q20" value="b"> Il a distribué des burgers au cordon bleu dans le wagon-bar</label>
+                    <label class="quiz-option"><input type="radio" name="q20" value="c"> Il a lancé un vote à main levée contre l'appellation GT</label>
+                </div>
+
+                <button type="button" class="quiz-btn" onclick="checkQuiz()">Vérifier mes réponses</button>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+
+        </main>
+
+        <aside class="right-sidebar">
+            <div style="font-weight:bold; border-bottom:1px solid #a2a9b1; padding-bottom:4px; margin-bottom:12px;">Apparence</div>
+            <div style="margin-bottom:16px;">
+                <div style="color:#54595d; margin-bottom:8px;">Taille du texte</div>
+                <div><input type="radio" name="textsize"> Petite</div>
+                <div><input type="radio" name="textsize" checked> Standard</div>
+                <div><input type="radio" name="textsize"> Grande</div>
+            </div>
+            <div>
+                <div style="color:#54595d; margin-bottom:8px;">Couleur (bêta)</div>
+                <div><input type="radio" name="color"> Automatique</div>
+                <div><input type="radio" name="color" checked> Clair</div>
+                <div><input type="radio" name="color"> Sombre</div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Mise à jour visuelle de l'élément actif dans le sommaire lors du clic
+        const links = document.querySelectorAll('.sidebar-list a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Logique du quiz (20 questions)
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let score = 0;
+
+            questions.forEach((q) => {
+                const correctVal = q.getAttribute('data-answer');
+                const options = q.querySelectorAll('.quiz-option');
+                const selected = q.querySelector('input[type="radio"]:checked');
+
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                    const input = opt.querySelector('input');
+                    if (input.value === correctVal) {
+                        opt.classList.add('correct');
+                    } else if (selected && input === selected && input.value !== correctVal) {
+                        opt.classList.add('wrong');
+                    }
+                });
+
+                if (selected && selected.value === correctVal) {
+                    score++;
+                }
+            });
+
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.style.display = 'block';
+            let verdict = '';
+            if (score === 20) {
+                verdict = 'Ouais pelo ! 20/20 — Tu es un véritable Listeu Prime en mode kaizen, prêt à déguster un burger au cordon bleu en pantalon camouflage.';
+            } else if (score >= 15) {
+                verdict = score + '/20 — Solide ! Tu connais presque aussi bien Fameck et l\'ESGT que Théo.';
+            } else if (score >= 10) {
+                verdict = score + '/20 — Pas mal, mais attention à ne pas finir en TN dans le lac au WER 2 après avoir dit « Ce soir je bois pas ».';
+            } else {
+                verdict = score + '/20 — Tu es aussi actif sur ce quiz que Théo à INSA Shop !';
+            }
+            resultBox.innerHTML = '<strong>Résultat :</strong> ' + verdict;
+        }
+    </script>
+
+</body>
+</html>
