@@ -1175,6 +1175,30 @@
             });
         });
 
+        const scoreComments = {
+            0: '0/20 — Un sans-faute dans l\'oubli : tu as fait un TN complet sur tout l\'article, pire que Théo au WER 2.',
+            1: '1/20 — Une seule bonne réponse, c\'est déjà plus d\'efforts que Théo à INSA Shop en G3.',
+            2: '2/20 — Tu as trouvé deux miettes dans les décombres, comme un burger au cordon bleu sans cordon bleu.',
+            3: '3/20 — C\'est fragile, un peu comme l\'argument « Ce soir je bois pas » avant une soirée BDE.',
+            4: '4/20 — Tu as à peine plus de points que le nombre de vœux Erasmus obtenus par Théo.',
+            5: '5/20 — Un quart du chemin est fait : tu connais au moins le chemin vers Fameck, ou presque.',
+            6: '6/20 — Tu flottes encore un peu, mais tu es déjà moins perdu que Théo à poil dans le lac au WER 2.',
+            7: '7/20 — Tu commences à capter les bases du folklore, mais tu es encore loin du statut de Listeu Prime.',
+            8: '8/20 — Tu es aussi actif sur ce quiz que Théo à INSA Shop !',
+            9: '9/20 — À un point de la moyenne : tu as presque autant de chances de passer que Théo de revendre sa veste Inoxtag.',
+            10: '10/20 — Pile la moyenne ! Comme un bazoom au café : ça passe, même si ce n\'est pas la version historique.',
+            11: '11/20 — Tu passes la barre, prêt à mettre un faux maillot de foot et à dire « Ouais pelo » en cours.',
+            12: '12/20 — Bon niveau : tu sais déjà que « GT » énerve Théo et que les pintes en Pologne sont imbattables.',
+            13: '13/20 — Tu tiens la route, même après un before qui couche tout le monde avant Com Chato.',
+            14: '14/20 — Solide : tu as l\'œil pour repérer les dingueries de l\'Expertise et des Mandelos Muertos.',
+            15: '15/20 — Très propre ! Tu connais les dossiers de Fameck, de l\'ESGT et des soirées de campagne sur le bout des doigts.',
+            16: '16/20 — Gros score : tu as presque autant de mémoire que l\'Excel des body counts de la promo.',
+            17: '17/20 — Impressionnant ! Tu as suivi le lore de Théo avec autant d\'assiduité que le GP Explorer 2025.',
+            18: '18/20 — Quasiment parfait : tu pourrais presque prendre le micro dans le train pour féliciter tous les G3.',
+            19: '19/20 — À un cheveu du sans-faute, comme un t-shirt de la spécialité topo promis mais jamais imprimé.',
+            20: '20/20 — Ouais pelo ! 20/20 : tu es un véritable Listeu Prime en mode kaizen, prêt à croquer un Tasty Crousty en pantalon de camouflage.'
+        };
+
         function checkQuiz() {
             const questions = document.querySelectorAll('.quiz-question');
             let score = 0;
@@ -1201,16 +1225,7 @@
 
             const resultBox = document.getElementById('quiz-result');
             resultBox.style.display = 'block';
-            let verdict = '';
-            if (score === 20) {
-                verdict = 'Ouais pelo ! 20/20 — Tu es un véritable Listeu Prime en mode kaizen, prêt à déguster un burger au cordon bleu en pantalon camouflage.';
-            } else if (score >= 15) {
-                verdict = score + '/20 — Solide ! Tu connais presque aussi bien Fameck et l\'ESGT que Théo.';
-            } else if (score >= 10) {
-                verdict = score + '/20 — Pas mal, mais attention à ne pas finir en salle PLS dans le lac au WER 2 après avoir dit « Ce soir je bois pas ».';
-            } else {
-                verdict = score + '/20 — Tu es aussi actif sur ce quiz que Théo à INSA Shop !';
-            }
+            const verdict = scoreComments[score] || (score + '/20');
             resultBox.innerHTML = '<strong>Résultat :</strong> ' + verdict;
         }
     </script>
