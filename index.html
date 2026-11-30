@@ -685,7 +685,9 @@
             <div class="history-modal" id="historique-box">
                 <strong>Historique des révisions de l'article</strong>
                 <ul>
-                    <li><strong>Version actuelle</strong> — Précision sur la soirée Com Châto (première soirée après l'intégration), recherche interactive, quiz de 20 questions, anecdotes de l'eXpert Game et version mobile.</li>
+                    <li><strong>Révision actuelle</strong> — Suppression de l'onglet <em>Modifier</em> (retour aux onglets classiques <em>Article / Lire / Voir l'historique</em>) tout en conservant le suivi automatique de la section active au défilement dans le sommaire.</li>
+                    <li><strong>Révision précédente</strong> — Suppression de l'onglet <em>Discussion</em> et conservation du suivi automatique de la section active au défilement (<em>scroll</em>) dans le sommaire latéral.</li>
+                    <li><strong>Version précédente</strong> — Précision sur la soirée Com Châto (première soirée après l'intégration), recherche interactive, quiz de 20 questions, anecdotes de l'eXpert Game et version mobile.</li>
                     <li><strong>Révision G3 / GT4</strong> — Précisions sur l'Expertise, le WER 2, la Pologne et la campagne Mandelos Muertos.</li>
                 </ul>
                 <button type="button" class="close-btn" onclick="toggleHistory(event)">Fermer l'historique</button>
@@ -753,7 +755,7 @@
             </div>
 
             <p>
-                <b>Théo Casuso</b>, plus connu sous le pseudonyme de <b>Pissos Vitros</b>, est une personnalité étudiante française originaire de <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, ville à laquelle il voue un attachement indéfectible. Étudiant en spécialité <a href="https://fr.wikipedia.org/wiki/Topographie" target="_blank" rel="noopener noreferrer">topographie</a> au sein de l'<a href="https://fr.wikipedia.org/wiki/Institut_national_des_sciences_appliqu%C3%A9es_de_Strasbourg" target="_blank" rel="noopener noreferrer">INSA Strasbourg</a>, il est célèbre dans tout l'établissement pour son implication remarquée dans la vie associative et son parcours haut en couleur.
+                <b>Théo Casuso</b>, plus connu sous le pseudonyme de <b>Pissos Vitros</b>, est une personnalité étudiante française originaire de <a href="https://fr.wikipedia.org/wiki/Fameck" target="_blank" rel="noopener noreferrer">Fameck</a>, ville à laquelle il voue un attachement indéfectible. Étudiant en spécialité <a href="https://fr.wikipedia.org/wiki/Topographie" target="_blank" rel="noopener noreferrer">topographie</a> au sein de l'<a href="https://fr.wikipedia.org/wiki/Institut_national_des_sciences_appliqu%C3%A9es_de_Strasbourg" target="_blank" rel="noopener noreferrer">INSA Strasbourg</a>, il est célèbre dans tout l'établissement pour son implication remarquée dans la vie associative et son parcours haut en couleur. Publiée sur GitHub pour la promotion, cette fiche encyclopédique évolue au fil des événements de la classe.
             </p>
 
             <h2 id="parcours">Parcours à l'INSA Strasbourg</h2>
@@ -1168,12 +1170,55 @@
         }
 
         const links = document.querySelectorAll('.sidebar-list a');
+        const sectionIds = ['debut', 'parcours', 'annee-1', 'annee-2', 'annee-3', 'annee-4', 'annee-5', 'culture', 'quiz'];
+        const trackedSections = sectionIds
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        function setActiveSidebarLink(id) {
+            links.forEach(l => {
+                const href = l.getAttribute('href') || '';
+                l.classList.toggle('active', href === '#' + id);
+            });
+        }
+
         links.forEach(link => {
             link.addEventListener('click', function() {
-                links.forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
+                const targetId = (this.getAttribute('href') || '').replace(/^#/, '');
+                if (targetId) {
+                    setActiveSidebarLink(targetId);
+                }
             });
         });
+
+        function updateActiveSectionOnScroll() {
+            if (trackedSections.length === 0) return;
+
+            const offsetThreshold = window.innerWidth <= 768 ? 130 : 105;
+            let currentId = trackedSections[0].id;
+
+            for (const sec of trackedSections) {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= offsetThreshold) {
+                    currentId = sec.id;
+                } else {
+                    break;
+                }
+            }
+
+            setActiveSidebarLink(currentId);
+        }
+
+        let scrollTicking = false;
+        window.addEventListener('scroll', function() {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(function() {
+                    updateActiveSectionOnScroll();
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
 
         const scoreComments = {
             0: '0/20 — Un sans-faute dans l\'oubli : tu as fait un TN complet sur tout l\'article, pire que Théo au WER 2.',
